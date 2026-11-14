@@ -60,30 +60,6 @@ router.delete('/:id', async (req, res) => {
   }
 });
 
-// 4. Dashboard Analytics Endpoint (Aggregations)
-// router.get('/analytics/dashboard', async (req, res) => {
-//   try {
-//     const totalDoctors = await Doctor.countDocuments();
-//     const totalPatients = await Patient.countDocuments();
-
-//     // Patients per doctor aggregation
-//     const patientsPerDoctor = await Patient.aggregate([
-//       { $group: { _id: "$doctor", count: { $sum: 1 } } },
-//       { $lookup: { from: "doctors", localField: "_id", foreignField: "_id", as: "doctorInfo" } },
-//       { $unwind: "$doctorInfo" },
-//       { $project: { doctorName: "$doctorInfo.name", patientCount: "$count" } }
-//     ]);
-
-//     res.json({
-//       totalDoctors,
-//       totalPatients,
-//       patientsPerDoctor
-//     });
-//   } catch (err) {
-//     res.status(500).json({ error: err.message });
-//   }
-// });
-
 router.get('/analytics/dashboard', async (req, res) => {
   try {
     const totalDoctors = await Doctor.countDocuments();
